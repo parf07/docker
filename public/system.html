@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System - DUHIGURE MU MIRYANGO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        .btn-primary {
+            background-color: #2a5298;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #1e3c72;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: none;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        .action-btn {
+            width: 200px;
+            height: 120px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .member-card {
+            transition: transform 0.2s;
+            border-left: 4px solid #2a5298;
+        }
+        .member-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        .badge-custom {
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-users me-2"></i>DUHIGURE MU MIRYANGO
+            </a>
+            <button class="btn btn-light btn-sm" onclick="location.href='index.html'">
+                <i class="fas fa-sync-alt me-1"></i>Home
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container"></div>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="mb-4 text-center fw-bold">
+                <i class="fas fa-home me-2"></i>Family Management System
+            </h2>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4" id="statsContainer">
+                <div class="col-md-4 mb-3">
+                    <div class="card stats-card p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Total Families</h6>
+                                <h3 class="mb-0 mt-2" id="totalFamilies">0</h3>
+                            </div>
+                            <i class="fas fa-home fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card stats-card p-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Total Members</h6>
+                                <h3 class="mb-0 mt-2" id="totalMembers">0</h3>
+                            </div>
+                            <i class="fas fa-users fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card stats-card p-3" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Active Duties</h6>
+                                <h3 class="mb-0 mt-2" id="totalDuties">0</h3>
+                            </div>
+                            <i class="fas fa-tasks fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <button class="btn btn-primary action-btn w-100" data-bs-toggle="modal" data-bs-target="#familyModal">
+                        <i class="fas fa-plus-circle fa-2x d-block mb-2"></i>
+                        Register Family
+                    </button>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <button class="btn btn-success action-btn w-100" data-bs-toggle="modal" data-bs-target="#memberModal">
+                        <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                        Add Member
+                    </button>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <button class="btn btn-info action-btn w-100" data-bs-toggle="modal" data-bs-target="#dutyModal">
+                        <i class="fas fa-clipboard-list fa-2x d-block mb-2"></i>
+                        Assign Duty
+                    </button>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <button class="btn btn-warning action-btn w-100" data-bs-toggle="modal" data-bs-target="#viewModal">
+                        <i class="fas fa-eye fa-2x d-block mb-2"></i>
+                        View All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Members -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Recent Members</h5>
+                </div>
+                <div class="card-body" id="recentMembersContainer">
+                    <div class="text-center text-muted">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p class="mt-2">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Registration Modal -->
+    <div class="modal fade" id="familyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-home me-2"></i>Register New Family</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="familyForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Family Name</label>
+                            <input type="text" class="form-control form-control-lg" name="family_name" placeholder="Enter family name" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check me-2"></i>Register Family
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Registration Modal -->
+    <div class="modal fade" id="memberModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Add Family Member</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="memberForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Select Family</label>
+                                <select class="form-select" id="familySelect" name="family_id" required>
+                                    <option value="">Choose a family...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Full Name</label>
+                                <input type="text" class="form-control" name="name" placeholder="Enter full name" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Email Address</label>
+                                <input type="email" class="form-control" name="email" placeholder="email@example.com" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Phone Number</label>
+                                <input type="tel" class="form-control" name="phone" placeholder="+250 xxx xxx xxx" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Relationship</label>
+                            <select class="form-select" name="relationship" required>
+                                <option value="">Select relationship...</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Son">Son</option>
+                                <option value="Daughter">Daughter</option>
+                                <option value="Brother">Brother</option>
+                                <option value="Sister">Sister</option>
+                                <option value="Grandfather">Grandfather</option>
+                                <option value="Grandmother">Grandmother</option>
+                                <option value="Uncle">Uncle</option>
+                                <option value="Aunt">Aunt</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-user-check me-2"></i>Add Member
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Duty Assignment Modal -->
+    <div class="modal fade" id="dutyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-clipboard-list me-2"></i>Assign Performance Duty</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="dutyForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Select Family</label>
+                            <select class="form-select" id="dutyFamilySelect" name="family_id" required>
+                                <option value="">Choose a family...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Assign To (Optional)</label>
+                            <select class="form-select" id="dutyMemberSelect" name="member_id">
+                                <option value="">Entire Family</option>
+                            </select>
+                            <small class="text-muted">Leave blank to assign to entire family</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Duty Description</label>
+                            <textarea class="form-control" name="duty" rows="3" placeholder="Describe the duty..." required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-info btn-lg">
+                                <i class="fas fa-tasks me-2"></i>Assign Duty
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View All Modal -->
+    <div class="modal fade" id="viewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-list me-2"></i>All Family Members</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Filter by Family</label>
+                            <select class="form-select" id="viewFamilySelect">
+                                <option value="">All Families</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <button class="btn btn-primary w-100" onclick="loadAllMembers()">
+                                <i class="fas fa-sync-alt me-2"></i>Refresh List
+                            </button>
+                        </div>
+                    </div>
+                    <div id="allMembersContainer">
+                        <div class="text-center">
+                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Details Modal -->
+    <div class="modal fade" id="memberDetailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user me-2"></i>Member Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="memberDetailsContent"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-danger" id="deleteMemberBtn">
+                        <i class="fas fa-trash me-2"></i>Delete Member
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = `${location.origin}`;
+        let currentMemberId = null;
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toastContainer = document.querySelector('.toast-container');
+            const toastId = 'toast_' + Date.now();
+            const icons = {
+                success: 'check-circle',
+                danger: 'exclamation-circle',
+                warning: 'exclamation-triangle',
+                info: 'info-circle'
+            };
+            
+            const toastHTML = `
+                <div id="${toastId}" class="toast align-items-center text-white bg-${type} border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-${icons[type]} me-2"></i>${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 4000 });
+            toast.show();
+            
+            toastElement.addEventListener('hidden.bs.toast', () => toastElement.remove());
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const [familiesRes, membersRes, dutiesRes] = await Promise.all([
+                    fetch(`${API_URL}/families`),
+                    fetch(`${API_URL}/members`),
+                    fetch(`${API_URL}/duties`)
+                ]);
+
+                const families = await familiesRes.json();
+                const members = await membersRes.json();
+                const duties = await dutiesRes.json();
+
+                document.getElementById('totalFamilies').textContent = families.length;
+                document.getElementById('totalMembers').textContent = members.length;
+                document.getElementById('totalDuties').textContent = duties.length || 0;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load families into dropdowns
+        async function loadFamilies() {
+            try {
+                const response = await fetch(`${API_URL}/families`);
+                const families = await response.json();
+                
+                const selects = [
+                    document.getElementById('familySelect'),
+                    document.getElementById('dutyFamilySelect'),
+                    document.getElementById('viewFamilySelect')
+                ];
+
+                selects.forEach(select => {
+                    const isViewSelect = select.id === 'viewFamilySelect';
+                    select.innerHTML = isViewSelect ? '<option value="">All Families</option>' : '<option value="">Choose a family...</option>';
+                    
+                    families.forEach(family => {
+                        const option = document.createElement('option');
+                        option.value = family.id;
+                        option.textContent = family.family_name;
+                        select.appendChild(option);
+                    });
+                });
+            } catch (error) {
+                showToast('Error loading families', 'danger');
+            }
+        }
+
+        // Load members for duty assignment
+        async function loadMembersForDuty(familyId) {
+            const select = document.getElementById('dutyMemberSelect');
+            select.innerHTML = '<option value="">Entire Family</option>';
+            
+            if (!familyId) return;
+
+            try {
+                const response = await fetch(`${API_URL}/members`);
+                const members = await response.json();
+                
+                members.filter(m => m.family_id == familyId).forEach(member => {
+                    const option = document.createElement('option');
+                    option.value = member.id;
+                    option.textContent = `${member.name} (${member.relationship})`;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                showToast('Error loading members', 'danger');
+            }
+        }
+
+        // Load recent members
+        async function loadRecentMembers() {
+            const container = document.getElementById('recentMembersContainer');
+            container.innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin"></i></div>';
+
+            try {
+                const response = await fetch(`${API_URL}/members`);
+                const members = await response.json();
+                
+                if (members.length === 0) {
+                    container.innerHTML = '<div class="text-center text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>No members yet</p></div>';
+                    return;
+                }
+
+                const recentMembers = members.slice(-5).reverse();
+                container.innerHTML = recentMembers.map(member => `
+                    <div class="member-card card mb-2 p-3" style="cursor: pointer;" onclick="showMemberDetails(${member.id})">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">${member.name}</h6>
+                                    <small class="text-muted"><i class="fas fa-tag me-1"></i>${member.relationship}</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-primary badge-custom">View Details</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = '<div class="text-danger text-center">Error loading members</div>';
+            }
+        }
+
+        // Load all members for view modal
+        async function loadAllMembers() {
+            const familyFilter = document.getElementById('viewFamilySelect').value;
+            const container = document.getElementById('allMembersContainer');
+            container.innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i></div>';
+
+            try {
+                const response = await fetch(`${API_URL}/members`);
+                const members = await response.json();
+                
+                const filteredMembers = familyFilter 
+                    ? members.filter(m => m.family_id == familyFilter)
+                    : members;
+
+                if (filteredMembers.length === 0) {
+                    container.innerHTML = '<div class="text-center text-muted"><i class="fas fa-inbox fa-3x mb-3"></i><p>No members found</p></div>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Relationship</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${filteredMembers.map(member => `
+                                    <tr>
+                                        <td><strong>${member.name}</strong></td>
+                                        <td><span class="badge bg-info">${member.relationship}</span></td>
+                                        <td><i class="fas fa-envelope me-1"></i>${member.email}</td>
+                                        <td><i class="fas fa-phone me-1"></i>${member.phone}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary" onclick="showMemberDetails(${member.id})">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" onclick="deleteMember(${member.id})">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } catch (error) {
+                container.innerHTML = '<div class="text-danger text-center">Error loading members</div>';
+            }
+        }
+
+        // Show member details
+        async function showMemberDetails(memberId) {
+            currentMemberId = memberId;
+            try {
+                const response = await fetch(`${API_URL}/members/${memberId}`);
+                const member = await response.json();
+
+                document.getElementById('memberDetailsContent').innerHTML = `
+                    <div class="text-center mb-3">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user fa-2x"></i>
+                        </div>
+                        <h4>${member.name}</h4>
+                        <span class="badge bg-primary badge-custom">${member.relationship}</span>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <strong><i class="fas fa-envelope me-2"></i>Email:</strong>
+                            <p class="mb-0">${member.email}</p>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <strong><i class="fas fa-phone me-2"></i>Phone:</strong>
+                            <p class="mb-0">${member.phone}</p>
+                        </div>
+                    </div>
+                `;
+
+                const modal = new bootstrap.Modal(document.getElementById('memberDetailsModal'));
+                modal.show();
+            } catch (error) {
+                showToast('Error loading member details', 'danger');
+            }
+        }
+
+        // Delete member
+        async function deleteMember(id) {
+            if (!confirm('Are you sure you want to delete this member? This action cannot be undone.')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/members/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    showToast('Member deleted successfully', 'success');
+                    loadRecentMembers();
+                    loadAllMembers();
+                    loadStats();
+                    bootstrap.Modal.getInstance(document.getElementById('memberDetailsModal'))?.hide();
+                } else {
+                    throw new Error('Failed to delete member');
+                }
+            } catch (error) {
+                showToast('Error deleting member', 'danger');
+            }
+        }
+
+        // Form handlers
+        document.getElementById('familyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/families`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        family_name: formData.get('family_name')
+                    })
+                });
+
+                if (response.ok) {
+                    showToast('Family registered successfully!', 'success');
+                    e.target.reset();
+                    loadFamilies();
+                    loadStats();
+                    bootstrap.Modal.getInstance(document.getElementById('familyModal')).hide();
+                } else {
+                    throw new Error('Failed to register family');
+                }
+            } catch (error) {
+                showToast('Error: ' + error.message, 'danger');
+            }
+        });
+
+        document.getElementById('memberForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/members`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        family_id: formData.get('family_id'),
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        relationship: formData.get('relationship')
+                    })
+                });
+
+                if (response.ok) {
+                    showToast('Member added successfully!', 'success');
+                    e.target.reset();
+                    loadRecentMembers();
+                    loadStats();
+                    bootstrap.Modal.getInstance(document.getElementById('memberModal')).hide();
+                } else {
+                    throw new Error('Failed to add member');
+                }
+            } catch (error) {
+                showToast('Error: ' + error.message, 'danger');
+            }
+        });
+
+        document.getElementById('dutyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/duties`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        family_id: formData.get('family_id'),
+                        member_id: formData.get('member_id') || null,
+                        duty: formData.get('duty')
+                    })
+                });
+
+                if (response.ok) {
+                    showToast('Duty assigned successfully!', 'success');
+                    e.target.reset();
+                    loadStats();
+                    bootstrap.Modal.getInstance(document.getElementById('dutyModal')).hide();
+                } else {
+                    throw new Error('Failed to assign duty');
+                }
+            } catch (error) {
+                showToast('Error: ' + error.message, 'danger');
+            }
+        });
+
+        // Event listeners
+        document.getElementById('dutyFamilySelect').addEventListener('change', (e) => {
+            loadMembersForDuty(e.target.value);
+        });
+
+        document.getElementById('viewFamilySelect').addEventListener('change', loadAllMembers);
+
+        document.getElementById('deleteMemberBtn').addEventListener('click', () => {
+            if (currentMemberId) deleteMember(currentMemberId);
+        });
+
+        document.getElementById('viewModal').addEventListener('shown.bs.modal', loadAllMembers);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFamilies();
+            loadRecentMembers();
+            loadStats();
+        });
+    </script>
+</body>
+</html>
