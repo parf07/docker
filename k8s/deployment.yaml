@@ -1,20 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: duhigure
+  name: k8s-deployment
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: duhigure
+      app: k8s
   template:
     metadata:
       labels:
-        app: duhigure
+        app: k8s
     spec:
       containers:
-        - name: duhigure
-          image: duhigure:latest
+        - name: k8s
+          image: k8s:latest
           imagePullPolicy: Never
           ports:
-            - containerPort: 8080
+            containerPort: 3000
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"

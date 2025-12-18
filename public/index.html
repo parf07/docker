@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -9,33 +10,114 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <style>
+:root {
+  --primary: #0d6efd;
+  --secondary: #198754;
+  --dark: #0b1c2d;
+  --light: #f8f9fa;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-.hero {
-  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
-            url("../image/union.jpeg") center/cover no-repeat;
-color: white;
-padding: 120px 20px;
-
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--light);
 }
 
-
-.section {
-  padding: 80px 0;
+/* NAVBAR */
+.navbar {
+  background: linear-gradient(90deg, var(--dark), #000);
 }
 
 .navbar-brand {
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+}
+
+.nav-link {
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--secondary) !important;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+              url("../image/union.jpeg") center/cover no-repeat;
+  color: white;
+  padding: 150px 20px;
+}
+
+.hero h1 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 90px 0;
+}
+
+.section h2 {
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* HOW IT WORKS */
+#how i {
+  transition: transform 0.3s ease;
+}
+
+#how .col-md-4:hover i {
+  transform: scale(1.2);
+}
+
+#how .col-md-4 {
+  padding: 25px;
+}
+
+/* VIDEOS */
+#videos iframe {
+  border-radius: 12px;
+}
+
+/* SOCIAL */
+#social .shadow {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#social .shadow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* FOOTER */
+footer {
+  background: linear-gradient(90deg, #000, var(--dark));
+  font-size: 0.9rem;
+}
+
+/* BUTTON */
+.btn-success {
+  background: var(--secondary);
+  border: none;
+}
+
+.btn-success:hover {
+  background: #146c43;
 }
 </style>
+
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
 <div class="container">
 <a class="navbar-brand fw-bold" href="#home">DUHIGURE</a>
 
@@ -57,6 +139,7 @@ padding: 120px 20px;
 </nav>
 
 <!-- HERO -->
+
 <section id="home" class="hero text-center">
 <h1 class="display-4 fw-bold">DUHIGURE MU MIRYANGO</h1>
 <p class="lead">Family-Level Performance Contract System</p>
@@ -64,10 +147,11 @@ padding: 120px 20px;
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="section bg-light">
+
+<section id="about" class="section bg-white">
 <div class="container">
-<h2 class="text-center mb-4">About the Program</h2>
-<p class="text-center">
+<h2 class="text-center">About the Program</h2>
+<p class="text-center text-muted">
 DUHIGURE MU MIRYANGO is a government-supported initiative aiming to improve
 family welfare through structured performance contracts (Imihigo) at household level.
 </p>
@@ -75,9 +159,10 @@ family welfare through structured performance contracts (Imihigo) at household l
 </section>
 
 <!-- HOW IT WORKS -->
+
 <section id="how" class="section">
 <div class="container">
-<h2 class="text-center mb-5">How It Works</h2>
+<h2 class="text-center">How It Works</h2>
 <div class="row text-center">
 <div class="col-md-4">
 <i class="fas fa-users fa-3x mb-3 text-primary"></i>
@@ -101,51 +186,39 @@ family welfare through structured performance contracts (Imihigo) at household l
 </section>
 
 <!-- VIDEO SECTION -->
+
 <section id="videos" class="section bg-light">
 <div class="container">
-<h2 class="text-center mb-4">Videos</h2>
+<h2 class="text-center">Videos</h2>
 <div class="row justify-content-center">
 <div class="col-lg-8">
 <div class="ratio ratio-16x9 shadow rounded overflow-hidden">
-<iframe 
-src="https://www.youtube.com/embed/prLv5uwUtuY"
-title="DUHIGURE MU MIRYANGO Video"
-allowfullscreen>
-</iframe>
+<iframe src="https://www.youtube.com/embed/prLv5uwUtuY" allowfullscreen></iframe>
 </div>
-<p class="text-center mt-3 text-muted">
-Learn more about DUHIGURE MU MIRYANGO
-</p>
+<p class="text-center mt-3 text-muted">Learn more about DUHIGURE MU MIRYANGO</p>
 </div>
 </div>
 </div>
 </section>
 
 <!-- SOCIAL MEDIA -->
+
 <section id="social" class="section">
 <div class="container">
-<h2 class="text-center mb-4">Stay Connected</h2>
-
+<h2 class="text-center">Stay Connected</h2>
 <div class="row g-4">
 <div class="col-md-6">
 <div class="bg-white p-3 rounded shadow">
 <h5><i class="fab fa-facebook text-primary"></i> Facebook</h5>
 <div id="fb-root"></div>
-<div class="fb-page"
-data-href="https://www.facebook.com/profile.php?id=61585337489067"
-data-tabs="timeline"
-data-height="400">
-</div>
+<div class="fb-page" data-href="https://www.facebook.com/profile.php?id=61585337489067" data-tabs="timeline" data-height="400"></div>
 </div>
 </div>
 
 <div class="col-md-6">
 <div class="bg-white p-3 rounded shadow">
 <h5><i class="fab fa-twitter text-info"></i> Twitter / X</h5>
-<a class="twitter-timeline" data-height="400"
-href="https://tangira.rw/voting-page">
-Tweets by DUHIGURE
-</a>
+<a class="twitter-timeline" data-height="400" href="https://tangira.rw/voting-page">Tweets by DUHIGURE</a>
 </div>
 </div>
 </div>
@@ -153,13 +226,14 @@ Tweets by DUHIGURE
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-dark text-light text-center p-3">
+
+<footer class="text-light text-center p-3">
 © 2025 DUHIGURE MU MIRYANGO – Kibungo Sector
 </footer>
 
 <!-- SCRIPTS -->
-<script async defer crossorigin="anonymous"
-src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v15.0"></script>
+
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v15.0"></script>
 
 <script async src="https://platform.twitter.com/widgets.js"></script>
 
